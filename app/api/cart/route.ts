@@ -5,11 +5,13 @@ import Cart from "@/app/models/Cart";
 import MarketplaceProduct from "@/app/models/Product";
 import { verifyToken } from "@/app/lib/auth";
 import { cookies } from "next/headers";
+import User from "@/app/models/User";
+
 
 // Helper: get token safely
 async function getToken(): Promise<string | null> {
   const cookieStore = await cookies(); // ✅ await!
-  return cookieStore.get("token")?.value || null;
+  return cookieStore.get("token")?.value || null;  
 }
 
 // GET: fetch user's cart
